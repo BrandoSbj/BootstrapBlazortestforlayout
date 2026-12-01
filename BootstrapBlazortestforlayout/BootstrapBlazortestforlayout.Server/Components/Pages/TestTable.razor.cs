@@ -30,6 +30,35 @@ namespace BootstrapBlazortestforlayout.Server.Components.Pages
         {
             await Modal1.Show();
         }
+        [NotNull]
+        private Foo Model1 { get; set; } = new();
+        [NotNull]
+        private IEnumerable<Foo>? Items1 { get; set; }
+        private static string? OnGetDisplayText(Foo? foo) => foo?.Name;
+        [Inject]
+        [NotNull]
+        private IStringLocalizer<Foo>? FooLocalizer { get; set; }
+        protected override void OnInitialized()
+        {
+            base.OnInitialized();
+
+            Items1 = Foo.GenerateFoo(FooLocalizer);
+            Model1 = Items1.First();
+        }
+        private async Task<QueryData<Foo>> OnQueryAsync(VirtualizeQueryOption option)
+        {
+            await Task.Delay(200);
+            var items = Foo.GenerateFoo(FooLocalizer);
+            if (!string.IsNullOrEmpty(option.SearchText))
+            {
+                items = [.. items.Where(i => i.Name!.Contains(option.SearchText, StringComparison.OrdinalIgnoreCase))];
+            }
+            return new QueryData<Foo>
+            {
+                Items = items.Skip(option.StartIndex).Take(option.Count),
+                TotalCount = items.Count
+            };
+        }
         //private async Task Modal1OnShow()
         //{
         //    if (Modal1 is null)

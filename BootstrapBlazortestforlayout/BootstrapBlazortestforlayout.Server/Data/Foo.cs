@@ -63,7 +63,7 @@ namespace BootstrapBlazortestforlayout.Server.Data
         /// <summary>
         ///
         /// </summary>
-        [Required(ErrorMessage = "请选择学历")]
+        [Required(ErrorMessage = "请选择学历")] 
         [Display(Name = "学历")]
         [AutoGenerateColumn(Order = 60)]
         public EnumEducation? Education { get; set; }

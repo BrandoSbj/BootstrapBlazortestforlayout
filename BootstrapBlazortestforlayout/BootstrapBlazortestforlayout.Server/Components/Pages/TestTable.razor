@@ -6,20 +6,47 @@
 <div class="mb-3">
     <Button Color="Color.Primary" OnClick="@Modal1OnShow">打开测试表格弹窗</Button>
 </div>
-
+<AutoFill @bind-Value="Model1" Items="Items1" IsAutoClearWhenInvalid="true"
+          IsLikeMatch="true" OnGetDisplayText="OnGetDisplayText" IsSelectAllTextOnFocus="true">
+    <ItemTemplate>
+        <div class="d-flex">
+            <div class="ps-2">
+                <div>@context.Name</div>
+            </div>
+        </div>
+    </ItemTemplate>
+</AutoFill>
+<Table TItem="Foo" AutoGenerateColumns="false" class="table-demo"
+       IsPagination="true" PageItemsSource="PageItemsSource"
+       IsStriped="true" IsBordered="true" IsMultipleSelect="true"
+       ShowSkeleton="true" ShowToolbar="true" ShowSearch="true" ShowExtendButtons="true"
+       ShowExportButton="true" ShowExportPdfButton="true"
+       OnQueryAsync="OnQueryAsync" OnSaveAsync="OnSaveAsync" OnDeleteAsync="OnDeleteAsync">
+    <TableColumns>
+        <TableColumn @bind-Field="context.Name" Text="Name" IsVisibleWhenEdit="false">
+            <EditTemplate Context="value">
+                <AutoFill @bind-Value="value.Name" IsAutoClearWhenInvalid="true"
+                          IsLikeMatch="true" IsSelectAllTextOnFocus="true">
+                </AutoFill>
+            </EditTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.Hobby" Items="GetHobbies(context)" />
+    </TableColumns>
+</Table>
 <Modal @ref="Modal1">
     <ModalDialog Title="123" AdditionalAttributes="@(new Dictionary<string, object> { { "style", "z-index: 1051;" } })">
         <BodyTemplate>
-                <Table TItem="Foo" AutoGenerateColumns="true" class="table-demo"
-                       IsPagination="true" PageItemsSource="PageItemsSource"
-                       IsStriped="true" IsBordered="true" IsMultipleSelect="true"
-                       ShowSkeleton="true" ShowToolbar="true" ShowSearch="true" ShowExtendButtons="true"
-                       ShowExportButton="true" ShowExportPdfButton="true"
-                   OnQueryAsync="OnQueryAsync" OnSaveAsync="OnSaveAsync" OnDeleteAsync="OnDeleteAsync" >
-                    <TableColumns>
-                        <TableColumn @bind-Field="@context.Hobby" Items="GetHobbies(context)" />
-                    </TableColumns>
-                </Table>
+            <AutoFill @bind-Value="Model1" Items="Items1" IsAutoClearWhenInvalid="true"
+                      IsLikeMatch="true" OnGetDisplayText="OnGetDisplayText" IsSelectAllTextOnFocus="true">
+                <ItemTemplate>
+                    <div class="d-flex">
+                        <div class="ps-2">
+                            <div>@context.Name</div>
+                        </div>
+                    </div>
+                </ItemTemplate>
+            </AutoFill>
+
         </BodyTemplate>
         <FooterTemplate>
         </FooterTemplate>
