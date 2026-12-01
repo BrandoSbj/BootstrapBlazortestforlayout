@@ -4,7 +4,7 @@
 @using BootstrapBlazortestforlayout.Server.Data
 
 <div class="mb-3">
-    <Button Color="Color.Primary" OnClick="@Modal1OnShow">打开测试表格弹窗</Button>
+    <Button Color="Color.Primary" OnClick="@Modal1OnShow">打开弹窗</Button>
 </div>
 <AutoFill @bind-Value="Model1" Items="Items1" IsAutoClearWhenInvalid="true"
           IsLikeMatch="true" OnGetDisplayText="OnGetDisplayText" IsSelectAllTextOnFocus="true">
@@ -46,7 +46,6 @@
                     </div>
                 </ItemTemplate>
             </AutoFill>
-
         </BodyTemplate>
         <FooterTemplate>
         </FooterTemplate>
